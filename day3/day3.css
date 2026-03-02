@@ -10,7 +10,7 @@ body {
     color: #333;
 }
 
-/* ================= NAVBAR ================= */
+
 
 .navbar {
     display: flex;
@@ -40,7 +40,6 @@ body {
     color: #ffcc00;
 }
 
-/* ================= HERO ================= */
 
 .hero {
     text-align: center;
@@ -54,7 +53,6 @@ body {
     margin-bottom: 10px;
 }
 
-/* ================= SKILLS ================= */
 
 .skills-section {
     padding: 50px 8%;
@@ -82,7 +80,7 @@ body {
     transform: translateY(-5px);
 }
 
-/* ================= CONTACT ================= */
+
 
 .contact-section {
     padding: 50px 8%;
@@ -118,7 +116,7 @@ body {
     background-color: #163172;
 }
 
-/* ================= FOOTER ================= */
+
 
 footer {
     text-align: center;
@@ -127,7 +125,6 @@ footer {
     color: white;
 }
 
-/* ================= RESPONSIVE ================= */
 
 @media (max-width: 768px) {
     .navbar {
