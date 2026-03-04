@@ -1,0 +1,538 @@
+/* ================================
+   CSS VARIABLES
+   Store colors and fonts here
+   so we can reuse them easily
+================================ */
+:root {
+  --blue: #4f7ef8;
+  --purple: #7c5cbf;
+  --light-bg: #f4f6fb;
+  --white: #ffffff;
+  --dark: #1e1e2e;
+  --gray: #6b7280;
+  --border: #e5e7eb;
+  --font: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ================================
+   RESET
+   Remove default browser styles
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* smooth scrolling when clicking nav links */
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--light-bg);
+  color: var(--dark);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ================================
+   NAVBAR
+   Uses: flexbox, sticky position,
+   hover, pseudo-element underline
+================================ */
+.navbar {
+  /* Flexbox to space logo and links */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1.2rem 8vw;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+
+  /* Stays at top when scrolling */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;    /* puts all links in a row */
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--gray);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+/* ================================
+   HERO SECTION
+   Uses: background, text-align,
+   padding, border-radius
+================================ */
+.hero {
+  background: linear-gradient(135deg, #eef2ff, #f3eeff);
+  text-align: center;
+  padding: 6rem 8vw;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: var(--gray);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-btn {
+  display: inline-block;
+  background-color: var(--blue);
+  color: var(--white);
+  padding: 0.85rem 2.2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.hero-btn:hover {
+  background-color: var(--purple);
+  transform: translateY(-3px);
+}
+
+/* ================================
+   SECTION — SHARED STYLES
+   Used by all 4 sections
+================================ */
+.section {
+  padding: 5rem 8vw;
+  background-color: var(--white);
+}
+
+/* Alternate sections have a light gray background */
+.section-gray {
+  background-color: var(--light-bg);
+}
+
+.section-title {
+  display: flex;        /* puts number and heading side by side */
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #e5e7eb;       /* very light — decorative only */
+}
+
+.section-title h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.section-desc {
+  color: var(--gray);
+  font-size: 1rem;
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+}
+
+/* ================================
+   CODE CARD
+   Dark background box for showing
+   CSS code snippets
+================================ */
+.code-card {
+  background-color: var(--dark);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  margin-top: 2rem;
+}
+
+.code-title {
+  color: #9ca3af;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #2a2a3e;
+  padding-bottom: 0.5rem;
+}
+
+.code-card pre {
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  color: #d2a8ff;
+  line-height: 1.9;
+  white-space: pre-wrap;  /* wraps on small screens */
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* ================================
+   SECTION 1 — BOX MODEL
+================================ */
+.box-demo-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+/* Nested layers — each one is a box inside another */
+.layer-margin {
+  background-color: #fef9c3;  /* light yellow */
+  border: 2px dashed #ca8a04;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.layer-border {
+  background-color: #dcfce7;  /* light green */
+  border: 4px solid #16a34a;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.layer-padding {
+  background-color: #dbeafe;  /* light blue */
+  border: 2px dashed #2563eb;
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.layer-content {
+  background-color: #fce7f3;  /* light pink */
+  border: 2px solid #db2777;
+  border-radius: 4px;
+  padding: 16px;
+  font-weight: 700;
+  color: #9d174d;
+}
+
+.layer-tag {
+  font-size: 0.7rem;
+  color: #78716c;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Info cards row below box demo */
+.info-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+
+.info-card {
+  background-color: var(--light-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+
+.info-card strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: var(--dark);
+}
+
+.info-card p {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+/* ================================
+   SECTION 2 — FLEXBOX
+================================ */
+.flex-demos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.demo-block {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+
+.demo-label {
+  font-size: 0.78rem;
+  color: var(--blue);
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  font-family: 'Courier New', monospace;
+}
+
+/* The flex container shown in each demo */
+.flex-box {
+  display: flex;    /* THIS is what makes it flexbox */
+  background-color: var(--light-bg);
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 60px;
+  gap: 8px;
+}
+
+/* Different justify-content values */
+.jc-start   { justify-content: flex-start; }
+.jc-center  { justify-content: center; }
+.jc-between { justify-content: space-between; }
+.jc-around  { justify-content: space-around; }
+.ai-center  { align-items: center; min-height: 90px; }
+.fd-column  { flex-direction: column; min-height: 130px; }
+
+/* Each box inside the flex container */
+.flex-item {
+  width: 42px;
+  height: 42px;
+  background-color: var(--blue);
+  color: var(--white);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* ================================
+   SECTION 3 — CSS GRID
+================================ */
+.grid-demos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+/* The grid container shown in each demo */
+.grid-box {
+  display: grid;    /* THIS is what makes it a grid */
+  gap: 8px;
+  background-color: var(--light-bg);
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 0.8rem;
+}
+
+/* 3 equal columns */
+.g-3col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Page layout with sidebar */
+.g-layout {
+  grid-template-columns: 1fr 2fr;
+}
+
+/* Each cell inside the grid */
+.grid-item {
+  background-color: var(--blue);
+  color: var(--white);
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Span across 2 columns */
+.g-span2 {
+  grid-column: span 2;
+  background-color: var(--purple);
+}
+
+/* Page layout areas */
+.g-header {
+  grid-column: span 2;
+  background-color: var(--dark);
+  text-align: center;
+}
+
+.g-sidebar {
+  background-color: var(--teal, #00b4a6);
+  background-color: #00b4a6;
+}
+
+.g-main {
+  background-color: var(--purple);
+  padding: 20px;
+}
+
+.g-footer {
+  grid-column: span 2;
+  background-color: #374151;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* ================================
+   SECTION 4 — HOVER EFFECTS
+================================ */
+.hover-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-bottom: 2rem;
+}
+
+/* Base card style — all hover cards share this */
+.hover-card {
+  background-color: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+
+  /* This one line is what makes all animations work smoothly */
+  transition: all 0.3s ease;
+}
+
+.hover-card strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--dark);
+}
+
+.hover-card p {
+  font-size: 0.82rem;
+  color: var(--gray);
+  font-family: 'Courier New', monospace;
+}
+
+/* Each card has its own hover effect */
+
+/* 1. Moves up */
+.h-lift:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 16px 40px rgba(79, 126, 248, 0.18);
+}
+
+/* 2. Gets bigger */
+.h-scale:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. Background color changes */
+.h-color:hover {
+  background-color: var(--blue);
+  border-color: var(--blue);
+}
+
+.h-color:hover strong,
+.h-color:hover p {
+  color: var(--white);
+}
+
+/* 4. Border glows */
+.h-border:hover {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(79, 126, 248, 0.15);
+}
+
+/* 5. Shadow gets bigger */
+.h-shadow:hover {
+  box-shadow: 0 24px 60px rgba(79, 126, 248, 0.25);
+}
+
+/* 6. Slightly rotates */
+.h-rotate:hover {
+  transform: rotate(4deg) scale(1.04);
+}
+
+/* ================================
+   FOOTER
+================================ */
+.footer {
+  background-color: var(--dark);
+  text-align: center;
+  padding: 2.5rem 8vw;
+}
+
+.footer p {
+  color: #9ca3af;
+  font-size: 0.88rem;
+  margin-bottom: 0.3rem;
+}
+
+.footer strong {
+  color: #c4b5fd;
+}
+
+/* ================================
+   RESPONSIVE — TABLET
+   When screen is smaller than 900px
+================================ */
+@media (max-width: 900px) {
+  .box-demo-wrapper    { grid-template-columns: 1fr; }
+  .info-row            { grid-template-columns: repeat(2, 1fr); }
+  .flex-demos          { grid-template-columns: repeat(2, 1fr); }
+  .grid-demos          { grid-template-columns: repeat(2, 1fr); }
+  .hover-demo-grid     { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ================================
+   RESPONSIVE — MOBILE
+   When screen is smaller than 600px
+================================ */
+@media (max-width: 600px) {
+  .navbar       { padding: 1rem 5vw; }
+  .nav-links    { gap: 1rem; }
+  .nav-links a  { font-size: 0.8rem; }
+
+  .section      { padding: 3.5rem 5vw; }
+  .hero         { padding: 4rem 5vw; }
+  .hero h1      { font-size: 2rem; }
+
+  .info-row        { grid-template-columns: 1fr; }
+  .flex-demos      { grid-template-columns: 1fr; }
+  .grid-demos      { grid-template-columns: 1fr; }
+  .hover-demo-grid { grid-template-columns: 1fr; }
+}

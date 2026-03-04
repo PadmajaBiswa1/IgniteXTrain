@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Playground</title>
+  <link rel="stylesheet" href="playground.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <!-- Using: semantic nav, flexbox, hover effects -->
+  <nav class="navbar">
+    <div class="nav-logo">CSS Playground</div>
+    <ul class="nav-links">
+      <li><a href="#boxmodel">Box Model</a></li>
+      <li><a href="#flexbox">Flexbox</a></li>
+      <li><a href="#grid">Grid</a></li>
+      <li><a href="#hover">Hover Effects</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <!-- Using: semantic header, background color, text styling -->
+  <header class="hero">
+    <h1>Learn CSS Visually</h1>
+    <p>Explore the most important CSS concepts through simple, live examples.</p>
+    <a href="#boxmodel" class="hero-btn">Start Learning</a>
+  </header>
+
+  <!-- ================================
+       SECTION 1 — BOX MODEL
+       Every element is a box made of:
+       Content → Padding → Border → Margin
+  ================================ -->
+  <section class="section" id="boxmodel">
+
+    <div class="section-title">
+      <span class="section-number">01</span>
+      <h2>The Box Model</h2>
+    </div>
+    <p class="section-desc">Every HTML element is surrounded by layers — content, padding, border and margin. This is called the Box Model.</p>
+
+    <!-- The visual box demo -->
+    <div class="box-demo-wrapper">
+
+      <!-- Nested boxes showing each layer -->
+      <div class="layer-margin">
+        <p class="layer-tag">Margin — space outside the element</p>
+        <div class="layer-border">
+          <p class="layer-tag">Border — visible line around the element</p>
+          <div class="layer-padding">
+            <p class="layer-tag">Padding — space inside the element</p>
+            <div class="layer-content">
+              Content
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code snippet showing box model CSS -->
+      <div class="code-card">
+        <p class="code-title">CSS Code</p>
+        <pre>
+.box {
+  width: 200px;
+  height: 80px;
+
+  /* Space inside */
+  padding: 20px;
+
+  /* Visible line */
+  border: 3px solid #333;
+
+  /* Space outside */
+  margin: 30px;
+}
+
+/* Best practice — always add this */
+* {
+  box-sizing: border-box;
+}</pre>
+      </div>
+
+    </div>
+
+    <!-- Simple explanation cards -->
+    <div class="info-row">
+      <div class="info-card" style="border-top: 4px solid #fbbf24;">
+        <strong>Margin</strong>
+        <p>Pushes other elements away. Adds space outside the border.</p>
+      </div>
+      <div class="info-card" style="border-top: 4px solid #34d399;">
+        <strong>Border</strong>
+        <p>A visible line drawn around the element.</p>
+      </div>
+      <div class="info-card" style="border-top: 4px solid #60a5fa;">
+        <strong>Padding</strong>
+        <p>Adds space between your content and the border.</p>
+      </div>
+      <div class="info-card" style="border-top: 4px solid #f472b6;">
+        <strong>Content</strong>
+        <p>The actual text or image inside the element.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================================
+       SECTION 2 — FLEXBOX
+       display: flex makes items sit
+       in a row or column easily
+  ================================ -->
+  <section class="section section-gray" id="flexbox">
+
+    <div class="section-title">
+      <span class="section-number">02</span>
+      <h2>Flexbox</h2>
+    </div>
+    <p class="section-desc">Flexbox helps you arrange items in a row or column. You control how they align and space out using simple properties.</p>
+
+    <!-- Flexbox live demos -->
+    <div class="flex-demos">
+
+      <div class="demo-block">
+        <p class="demo-label">justify-content: flex-start</p>
+        <div class="flex-box jc-start">
+          <div class="flex-item">A</div>
+          <div class="flex-item">B</div>
+          <div class="flex-item">C</div>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <p class="demo-label">justify-content: center</p>
+        <div class="flex-box jc-center">
+          <div class="flex-item">A</div>
+          <div class="flex-item">B</div>
+          <div class="flex-item">C</div>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <p class="demo-label">justify-content: space-between</p>
+        <div class="flex-box jc-between">
+          <div class="flex-item">A</div>
+          <div class="flex-item">B</div>
+          <div class="flex-item">C</div>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <p class="demo-label">justify-content: space-around</p>
+        <div class="flex-box jc-around">
+          <div class="flex-item">A</div>
+          <div class="flex-item">B</div>
+          <div class="flex-item">C</div>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <p class="demo-label">align-items: center (different heights)</p>
+        <div class="flex-box ai-center">
+          <div class="flex-item" style="height:40px;">A</div>
+          <div class="flex-item" style="height:70px;">B</div>
+          <div class="flex-item" style="height:55px;">C</div>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <p class="demo-label">flex-direction: column</p>
+        <div class="flex-box fd-column">
+          <div class="flex-item">A</div>
+          <div class="flex-item">B</div>
+          <div class="flex-item">C</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Flexbox code card -->
+    <div class="code-card full-width">
+      <p class="code-title">Basic Flexbox CSS</p>
+      <pre>
+.container {
+  display: flex;             /* turns on flexbox */
+  justify-content: center;   /* aligns items left-right */
+  align-items: center;       /* aligns items up-down */
+  flex-direction: row;       /* row or column */
+  flex-wrap: wrap;           /* allows wrapping */
+  gap: 16px;                 /* space between items */
+}</pre>
+    </div>
+
+  </section>
+
+  <!-- ================================
+       SECTION 3 — CSS GRID
+       display: grid lets you place
+       items in rows AND columns
+  ================================ -->
+  <section class="section" id="grid">
+
+    <div class="section-title">
+      <span class="section-number">03</span>
+      <h2>CSS Grid</h2>
+    </div>
+    <p class="section-desc">CSS Grid lets you build two-dimensional layouts — controlling both rows and columns at the same time. Great for page layouts.</p>
+
+    <div class="grid-demos">
+
+      <!-- 3 equal columns -->
+      <div class="demo-block">
+        <p class="demo-label">grid-template-columns: repeat(3, 1fr)</p>
+        <div class="grid-box g-3col">
+          <div class="grid-item">1</div>
+          <div class="grid-item">2</div>
+          <div class="grid-item">3</div>
+          <div class="grid-item">4</div>
+          <div class="grid-item">5</div>
+          <div class="grid-item">6</div>
+        </div>
+      </div>
+
+      <!-- Spanning columns -->
+      <div class="demo-block">
+        <p class="demo-label">grid-column: span 2 (item stretches)</p>
+        <div class="grid-box g-3col">
+          <div class="grid-item g-span2">Span 2 Columns</div>
+          <div class="grid-item">3</div>
+          <div class="grid-item">4</div>
+          <div class="grid-item">5</div>
+          <div class="grid-item g-span2">Span 2 Again</div>
+        </div>
+      </div>
+
+      <!-- Real page layout -->
+      <div class="demo-block">
+        <p class="demo-label">Full page layout with Grid</p>
+        <div class="grid-box g-layout">
+          <div class="grid-item g-header">Header</div>
+          <div class="grid-item g-sidebar">Sidebar</div>
+          <div class="grid-item g-main">Main Content</div>
+          <div class="grid-item g-footer">Footer</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Grid code card -->
+    <div class="code-card full-width">
+      <p class="code-title">Basic Grid CSS</p>
+      <pre>
+.container {
+  display: grid;
+
+  /* 3 equal columns */
+  grid-template-columns: repeat(3, 1fr);
+
+  /* Space between cells */
+  gap: 16px;
+}
+
+/* Make one item span 2 columns */
+.wide-item {
+  grid-column: span 2;
+}</pre>
+    </div>
+
+  </section>
+
+  <!-- ================================
+       SECTION 4 — HOVER EFFECTS
+       CSS transitions make elements
+       animate smoothly on hover
+  ================================ -->
+  <section class="section section-gray" id="hover">
+
+    <div class="section-title">
+      <span class="section-number">04</span>
+      <h2>Hover Effects</h2>
+    </div>
+    <p class="section-desc">Hover over each card below to see a different CSS effect. All effects are made using the <strong>transition</strong> property.</p>
+
+    <div class="hover-demo-grid">
+
+      <div class="hover-card h-lift">
+        <strong>Lift Up</strong>
+        <p>transform: translateY(-8px)</p>
+      </div>
+
+      <div class="hover-card h-scale">
+        <strong>Scale Up</strong>
+        <p>transform: scale(1.08)</p>
+      </div>
+
+      <div class="hover-card h-color">
+        <strong>Color Change</strong>
+        <p>background-color changes</p>
+      </div>
+
+      <div class="hover-card h-border">
+        <strong>Border Glow</strong>
+        <p>border-color changes</p>
+      </div>
+
+      <div class="hover-card h-shadow">
+        <strong>Shadow Grow</strong>
+        <p>box-shadow gets bigger</p>
+      </div>
+
+      <div class="hover-card h-rotate">
+        <strong>Rotate</strong>
+        <p>transform: rotate(5deg)</p>
+      </div>
+
+    </div>
+
+    <!-- How transition works -->
+    <div class="code-card full-width">
+      <p class="code-title">How CSS Transitions Work</p>
+      <pre>
+.card {
+  background-color: white;
+
+  /* transition: property  duration  speed-curve */
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background-color: #4f7ef8;  /* changes on hover */
+  transform: translateY(-8px); /* moves up on hover */
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}</pre>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>CSS Playground — Built with HTML & CSS</p>
+    <p>Part of the <strong>Ignite X Frontend Mastery Journey</strong></p>
+  </footer>
+
+</body>
+</html>
